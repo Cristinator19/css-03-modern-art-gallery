@@ -1,0 +1,59 @@
+@font-face {
+    font-family: "Big Shoulders Display";
+    src: url("../assets/fonts/big-shoulders-display-900.woff2") format("woff2");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Outfit";
+    src: url("../assets/fonts/outfit-300.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --color-terracota: #d5966c;
+    --color-negro: #151515;
+    --color-gris: #444444;
+    --color-blanco: #ffffff;
+
+    --fuente-titulos: "Big Shoulders Display", sans-serif;
+    --fuente-texto: "Outfit", sans-serif;
+}
+
+/* Estilos base para móvil */
+body {
+    font-family: var(--fuente-texto);
+    font-weight: 300;
+    font-size: 1.125rem;
+    line-height: calc(28 / 18);
+    color: var(--color-gris);
+    background-color: var(--color-blanco);
+}
+
+h1,
+h2 {
+    font-family: var(--fuente-titulos);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--color-negro);
+}
+
+h1 {
+    font-size: 3.75rem;
+    line-height: calc(55 / 60);
+}
+
+h2 {
+    font-size: 3.125rem;
+    line-height: calc(45 / 50);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
