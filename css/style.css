@@ -1,3 +1,4 @@
+/* Registro las fuentes locales. Uso Big Shoulders Display para los títulos y Outfit para los párrafos. */
 @font-face {
     font-family: "Big Shoulders Display";
     src: url("../assets/fonts/big-shoulders-display-900.woff2") format("woff2");
@@ -14,11 +15,13 @@
     font-display: swap;
 }
 
+/* Guardo aquí los colores, las fuentes y las medidas que reutilizo en la página. */
 :root {
     --color-terracota: #d5966c;
     --color-negro: #151515;
     --color-gris: #444444;
     --color-blanco: #ffffff;
+    --color-fondo: #fcfaf9;
 
     --fuente-titulos: "Big Shoulders Display", sans-serif;
     --fuente-texto: "Outfit", sans-serif;
@@ -27,16 +30,18 @@
     --separacion-cabecera: 32px;
 }
 
-/* Estilos base para móvil */
+/* Empiezo por móvil. Defino en el body los estilos que heredan los textos. */
 body {
     font-family: var(--fuente-texto);
     font-weight: 300;
     font-size: 1.125rem;
+    /* Divido el interlineado del diseño entre el tamaño de letra para mantener la proporción si cambia la fuente. */
     line-height: calc(28 / 18);
     color: var(--color-gris);
-    background-color: var(--color-blanco);
+    background-color: var(--color-fondo);
 }
 
+/* Comparto el peso y las mayúsculas entre los títulos y ajusto después el tamaño de cada nivel. */
 h1,
 h2 {
     font-family: var(--fuente-titulos);
@@ -55,13 +60,14 @@ h2 {
     line-height: calc(45 / 50);
 }
 
+/* Limito las imágenes al ancho de su contenedor y conservo su proporción original por defecto. */
 img {
     display: block;
     max-width: 100%;
     height: auto;
 }
 
-/* Cabecera móvil */
+/* En móvil apilo la foto, el título y la presentación en una sola columna. */
 .cabecera {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -69,13 +75,14 @@ img {
     margin-bottom: 120px;
 }
 
+/* Tomo como referencia el encuadre de 375 × 240 px y uso cover para recortar la foto sin deformarla. */
 .portada {
     width: 100%;
     aspect-ratio: 375 / 240;
-    object-fit: cover; /*recorta la fotografía sin deformarla*/
+    object-fit: cover;
 }
 
-/* La foto llega a los bordes de la pantalla. Solo el texto lleva margen. */
+/* Aplico el margen solo al contenido para que la foto llegue a los bordes de la pantalla. */
 .cabecera h1,
 .presentacion {
     margin-inline: var(--margen-lateral);
@@ -83,11 +90,12 @@ img {
 
 .presentacion {
     display: grid;
+    /* Alineo el botón a la izquierda para que no se estire a todo el ancho de la columna. */
     justify-items: start;
     gap: var(--separacion-cabecera);
 }
 
-/* Botón de navegación entre las dos páginas */
+/* Divido los 260 px del enlace en dos zonas. Reservo 204 px para el texto y 56 px para la flecha. */
 .boton {
     display: inline-flex;
     max-width: 100%;
@@ -113,12 +121,13 @@ img {
 
 .boton img {
     flex: 0 0 56px;
-    /* La caja sigue la altura del botón y el SVG conserva sus 10 × 25 px. */
+    /* Ajusto la caja al alto del botón y uso object-fit para mantener la flecha en 10 × 25 px. */
     height: 100%;
     object-fit: none;
     background-color: var(--color-terracota);
 }
 
+/* Intercambio los colores al pasar el ratón o al llegar con el teclado. */
 .boton:hover,
 .boton:focus-visible {
     background-color: var(--color-terracota);
@@ -129,12 +138,13 @@ img {
     background-color: var(--color-negro);
 }
 
+/* Añado un contorno para que se distinga el foco al navegar con Tab. */
 .boton:focus-visible {
     outline: 3px solid var(--color-negro);
     outline-offset: 4px;
 }
 
-/* Galería móvil */
+/* Mantengo el orden del HTML en móvil y dejo 16 px entre las filas de la galería. */
 .galeria {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -143,11 +153,18 @@ img {
     margin-bottom: 120px;
 }
 
+/* Aumento solo estos párrafos a 18,5 px y mantengo los 28 px de interlineado del diseño. */
+.galeria p {
+    font-size: 1.15625rem;
+    line-height: calc(28 / 18.5);
+}
+
 .galeria img {
     width: 100%;
     object-fit: cover;
 }
 
+/* Resto los dos márgenes de 16 px a los 375 px de la pantalla y uso los 343 px restantes para calcular cada proporción. */
 .sala {
     aspect-ratio: 343 / 320;
 }
@@ -160,15 +177,17 @@ img {
     aspect-ratio: 343 / 200;
 }
 
-/* Sumamos estos márgenes a los 16px del grid para dejar 25px arriba y 32px abajo. */
+/* Sumo 9 px arriba y 16 px abajo al espacio del grid para conseguir separaciones de 25 y 32 px. */
 .descripcion {
     margin-block: 9px 16px;
+    color: #333333;
 }
 
 .descripcion h2 {
     margin-bottom: 21px;
 }
 
+/* Paso «at the Gallery» a la segunda línea para reproducir el título del diseño móvil. */
 .descripcion h2 span {
     display: block;
 }
@@ -181,10 +200,11 @@ img {
 
 .inspiracion h2 {
     margin-bottom: 23px;
+    /* Hago que el título herede el blanco del bloque para que se lea sobre el fondo negro. */
     color: inherit;
 }
 
-/* Pie de página móvil */
+/* Coloco el logotipo, la información y las redes en vertical y los alineo a la izquierda. */
 .pie {
     display: flex;
     flex-direction: column;
@@ -204,12 +224,13 @@ img {
     line-height: calc(26 / 16);
 }
 
+/* Agrupo las redes en una fila y compenso los 10 px que rodean cada icono para alinear el primero con el texto. */
 .redes-sociales {
     display: flex;
-    /* Compensamos el relleno de los enlaces para alinear los iconos con el texto. */
     margin: -10px;
 }
 
+/* Centro cada icono en un enlace de 40 × 40 px para facilitar la pulsación en móvil. */
 .redes-sociales a {
     display: grid;
     place-items: center;
@@ -221,4 +242,129 @@ img {
 .redes-sociales a:focus-visible {
     outline: 2px solid var(--color-terracota);
     outline-offset: -2px;
+}
+
+/* A partir de 768 px adapto la página a tablet y conservo las reglas de móvil que siguen sirviendo. */
+@media (min-width: 768px) {
+    /* Actualizo las variables compartidas para cambiar el fondo, los márgenes y la separación de la cabecera. */
+    :root {
+        --color-fondo: var(--color-blanco);
+        --margen-lateral: 39px;
+        --separacion-cabecera: 48px;
+    }
+
+    /* En tablet reservo los 48 px centrales para superponer el texto a la foto. Reparto el resto entre las columnas laterales. */
+    .cabecera {
+        grid-template-columns: 389fr 48px 331fr;
+        /* Dejo el mismo espacio libre arriba y abajo para centrar las dos filas de contenido. */
+        grid-template-rows: 1fr auto auto 1fr;
+        gap: 0;
+        min-height: 700px;
+    }
+
+    /* Extiendo la foto por las dos primeras columnas y todas las filas. Con -1 indico la última línea del grid. */
+    .portada {
+        grid-column: 1 / 3;
+        grid-row: 1 / -1;
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+        /* Evito que el tamaño original de la foto determine la altura de las filas. */
+        contain: size;
+    }
+
+    /* Inicio el texto en la segunda columna. A 768 px empieza en el píxel 389 y la foto termina en el 437. */
+    .cabecera h1,
+    .presentacion {
+        grid-column: 2 / -1;
+        margin-inline: 0 var(--margen-lateral);
+        max-width: 340px;
+    }
+
+    /* Coloco el título en la segunda fila y dejo 48 px antes de la presentación. */
+    .cabecera h1 {
+        grid-row: 2;
+        margin-bottom: var(--separacion-cabecera);
+        font-size: 4.375rem;
+        line-height: calc(65 / 70);
+    }
+
+    /* Sitúo el párrafo y el botón en la tercera fila para que se desplacen juntos. */
+    .presentacion {
+        grid-row: 3;
+    }
+
+    /* Reparto la galería en tres columnas para que la foto superior y la del banco compartan la central. */
+    .galeria {
+        grid-template-columns: 280fr 107fr 280fr;
+        grid-template-rows: minmax(400px, auto) 313px minmax(396px, auto);
+        grid-template-areas:
+            "descripcion sala  sala"
+            "banco       banco pasillo"
+            "banco       banco inspiracion";
+        gap: 11px;
+    }
+
+    /* Dejo que cada área defina el encuadre y mantengo el recorte con object-fit de móvil. */
+    .galeria img {
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+        contain: size;
+    }
+
+    .sala {
+        grid-area: sala;
+    }
+
+    /* Coloco la descripción a la izquierda sin cambiar el orden de lectura del HTML. */
+    .descripcion {
+        grid-area: descripcion;
+        margin-block: 36px 0;
+        max-width: 230px;
+    }
+
+    .descripcion h2 {
+        margin-bottom: 24px;
+    }
+
+    /* Repito el área banco en dos filas para que la foto ocupe toda la altura de la izquierda. */
+    .banco {
+        grid-area: banco;
+    }
+
+    .pasillo {
+        grid-area: pasillo;
+    }
+
+    /* Centro el título y el párrafo en vertical dentro del bloque negro. */
+    .inspiracion {
+        grid-area: inspiracion;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 32px 29px;
+    }
+
+    .inspiracion h2 {
+        margin-bottom: 24px;
+    }
+
+    /* En tablet coloco los tres bloques del pie en una fila y los alineo con los márgenes de la galería. */
+    .pie {
+        flex-direction: row;
+        padding: 56px var(--margen-lateral);
+    }
+
+    /* Quito los márgenes verticales de móvil y separo el texto del logotipo. */
+    .pie p {
+        margin-block: 0;
+        margin-inline-start: 65px;
+        max-width: 281px;
+    }
+
+    /* Aprovecho el espacio libre para llevar las redes al extremo derecho. */
+    .redes-sociales {
+        margin-inline-start: auto;
+    }
 }

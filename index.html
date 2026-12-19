@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modern Art Gallery</title>
+    <!-- Cargo primero el reset para poder personalizar después los estilos en style.css. -->
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- Separo la foto, el título y la presentación para colocarlos con Grid. -->
     <header class="cabecera">
         <img class="portada" src="assets/images/portada.jpg"
              alt="Two visitors walking past a large portrait in the gallery"
@@ -15,8 +17,10 @@
 
         <h1>Modern<br>Art Gallery</h1>
 
+        <!-- Mantengo juntos el párrafo y el enlace cuando cambia el ancho de la pantalla. -->
         <div class="presentacion">
             <p>The arts in the collection of the Modern Art Gallery all started from a spark of inspiration. Will these pieces inspire you? Visit us and find out.</p>
+            <!-- Uso un enlace para ir a la ubicación y dejo vacío el alt de la flecha porque el texto ya explica el destino. -->
             <a class="boton" href="location.html">
                 <span>Our Location</span>
                 <img src="assets/icons/flecha-derecha.svg" alt="" width="10" height="25">
@@ -24,6 +28,7 @@
         </div>
     </header>
 
+    <!-- Ordeno las fotos y los textos como se leen en móvil. Así puedo cambiar su posición desde CSS. -->
     <main class="galeria">
         <img class="sala" src="assets/images/galeria-1.jpg"
              alt="Colourful artworks hanging on the walls of a gallery"
@@ -34,6 +39,7 @@
             <p>Wander through our distinct collections and find new insights about our artists. Dive into the details of their creative process.</p>
         </section>
 
+        <!-- Retraso la carga de las dos últimas fotos hasta que se acercan a la zona visible. -->
         <img class="banco" src="assets/images/galeria-2.jpg"
              alt="A wooden bench facing a black and white artwork"
              width="1271" height="1779" loading="lazy">
@@ -48,13 +54,14 @@
         </section>
     </main>
 
+    <!-- Cierro la portada con el logotipo, el horario, la dirección y los enlaces a redes sociales. -->
     <footer class="pie">
         <img class="logotipo" src="assets/icons/logo-claro.svg"
              alt="Modern Art Gallery" width="160" height="58">
 
         <p>The Modern Art Gallery is free to all visitors and open seven days a week from 8am to 9pm. Find us at 99 King Street, Newport, USA.</p>
 
-        <!-- El diseño no indica los perfiles de la galería. Usamos las páginas de inicio de cada red. -->
+        <!-- Enlazo a la página de inicio de cada red porque el diseño no incluye perfiles de la galería. -->
         <ul class="redes-sociales">
             <li>
                 <a href="https://www.facebook.com/">
