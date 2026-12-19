@@ -22,6 +22,9 @@
 
     --fuente-titulos: "Big Shoulders Display", sans-serif;
     --fuente-texto: "Outfit", sans-serif;
+
+    --margen-lateral: 16px;
+    --separacion-cabecera: 32px;
 }
 
 /* Estilos base para móvil */
@@ -56,4 +59,166 @@ img {
     display: block;
     max-width: 100%;
     height: auto;
+}
+
+/* Cabecera móvil */
+.cabecera {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--separacion-cabecera);
+    margin-bottom: 120px;
+}
+
+.portada {
+    width: 100%;
+    aspect-ratio: 375 / 240;
+    object-fit: cover; /*recorta la fotografía sin deformarla*/
+}
+
+/* La foto llega a los bordes de la pantalla. Solo el texto lleva margen. */
+.cabecera h1,
+.presentacion {
+    margin-inline: var(--margen-lateral);
+}
+
+.presentacion {
+    display: grid;
+    justify-items: start;
+    gap: var(--separacion-cabecera);
+}
+
+/* Botón de navegación entre las dos páginas */
+.boton {
+    display: inline-flex;
+    max-width: 100%;
+    height: 72px;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.boton span {
+    display: grid;
+    place-items: center;
+    width: 204px;
+    padding: 12px;
+    text-align: center;
+}
+
+.boton img {
+    flex: 0 0 56px;
+    /* La caja sigue la altura del botón y el SVG conserva sus 10 × 25 px. */
+    height: 100%;
+    object-fit: none;
+    background-color: var(--color-terracota);
+}
+
+.boton:hover,
+.boton:focus-visible {
+    background-color: var(--color-terracota);
+}
+
+.boton:hover img,
+.boton:focus-visible img {
+    background-color: var(--color-negro);
+}
+
+.boton:focus-visible {
+    outline: 3px solid var(--color-negro);
+    outline-offset: 4px;
+}
+
+/* Galería móvil */
+.galeria {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-inline: var(--margen-lateral);
+    margin-bottom: 120px;
+}
+
+.galeria img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.sala {
+    aspect-ratio: 343 / 320;
+}
+
+.banco {
+    aspect-ratio: 343 / 480;
+}
+
+.pasillo {
+    aspect-ratio: 343 / 200;
+}
+
+/* Sumamos estos márgenes a los 16px del grid para dejar 25px arriba y 32px abajo. */
+.descripcion {
+    margin-block: 9px 16px;
+}
+
+.descripcion h2 {
+    margin-bottom: 21px;
+}
+
+.descripcion h2 span {
+    display: block;
+}
+
+.inspiracion {
+    padding: 48px 24px;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.inspiracion h2 {
+    margin-bottom: 23px;
+    color: inherit;
+}
+
+/* Pie de página móvil */
+.pie {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 48px 32px;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.pie .logotipo {
+    width: 110px;
+}
+
+.pie p {
+    margin-block: 40px 36px;
+    font-size: 1rem;
+    line-height: calc(26 / 16);
+}
+
+.redes-sociales {
+    display: flex;
+    /* Compensamos el relleno de los enlaces para alinear los iconos con el texto. */
+    margin: -10px;
+}
+
+.redes-sociales a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+}
+
+.redes-sociales a:hover,
+.redes-sociales a:focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: -2px;
 }
