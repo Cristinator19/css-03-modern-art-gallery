@@ -368,3 +368,111 @@ img {
         margin-inline-start: auto;
     }
 }
+
+/* A partir de 1200 px adapto la portada a escritorio. */
+@media (min-width: 1200px) {
+    :root {
+        /* Reparto el espacio sobrante entre ambos lados para centrar los 1110 px de contenido. */
+        --margen-lateral: calc((100% - 1110px) / 2);
+        --separacion-cabecera: 64px;
+    }
+
+    /* Aumento la separación entre la cabecera, la galería y el pie. */
+    .cabecera,
+    .galeria {
+        margin-bottom: 180px;
+    }
+
+    /* Centro los 1110 px de contenido entre dos márgenes iguales.
+       Divido los 540 px de la foto en 475 y 65 para marcar dónde empieza la presentación. */
+    .cabecera {
+        grid-template-columns: 1fr 285px 475px 65px 285px 1fr;
+        grid-template-rows: 190px auto 1fr;
+        min-height: 800px;
+        background: linear-gradient(to right, var(--color-negro) 50%, var(--color-blanco) 50%);
+    }
+
+    /* Cubro con la foto la unión de los dos colores y mantengo el encuadre centrado. */
+    .portada {
+        grid-column: 3 / 5;
+    }
+
+    /* Alineo el título y la presentación a 190 px del borde superior. */
+    .cabecera h1,
+    .presentacion {
+        grid-row: 2;
+        align-self: start;
+        margin: 0;
+    }
+
+    /* Comparto la tercera columna con la foto para que el título blanco cruce el borde negro. */
+    .cabecera h1 {
+        grid-column: 2 / 4;
+        max-width: 514px;
+        font-size: 6rem;
+        line-height: calc(88 / 96);
+        color: var(--color-blanco);
+    }
+
+    .presentacion {
+        grid-column: 4 / 6;
+    }
+
+    /* Mantengo las áreas de tablet. Para las fotos de 635 px sumo 445 px, 30 px de separación y 160 px. */
+    .galeria {
+        grid-template-columns: 445px 160px 445px;
+        grid-template-rows: minmax(400px, auto) 313px minmax(377px, auto);
+        gap: 30px;
+    }
+
+    .galeria h2 {
+        margin-bottom: 32px;
+        font-size: 3.75rem;
+        line-height: 1;
+    }
+
+    /* Centro la descripción en vertical junto a la primera fotografía. */
+    .descripcion {
+        margin-block: 0;
+        align-self: center;
+    }
+
+    /* Quito el salto de móvil para que «Your Day at» quepa en la primera línea. */
+    .descripcion h2 span {
+        display: inline;
+    }
+
+    /* Dejo 48 px a cada lado del texto dentro del bloque negro. */
+    .inspiracion {
+        padding: 48px;
+    }
+
+    /* Doy el mismo ancho a la presentación y a la descripción para reproducir los saltos de línea del diseño. */
+    .presentacion,
+    .descripcion {
+        max-width: 350px;
+    }
+
+    .presentacion p,
+    .galeria p {
+        font-size: 1.375rem;
+        line-height: calc(32 / 22);
+    }
+
+    /* Conservo la fila de tablet y uso los mismos márgenes laterales que la galería. */
+    .pie {
+        padding-block: 80px;
+    }
+
+    .pie .logotipo {
+        width: 160px;
+    }
+
+    /* Separo el texto del logotipo y limito su ancho para repartirlo en tres líneas. */
+    .pie p {
+        margin-inline-start: 140px;
+        max-width: 430px;
+        font-size: 1.125rem;
+        line-height: calc(28 / 18);
+    }
+}
