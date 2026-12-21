@@ -244,6 +244,89 @@ img {
     outline-offset: -2px;
 }
 
+/* En la página de ubicación superpongo el mapa, el marcador y el enlace en una sola celda. */
+.mapa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 550px;
+}
+
+.mapa > * {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Relleno la celda con el mapa y mantengo el centro del recorte bajo el marcador. */
+.mapa picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.marcador {
+    place-self: center;
+}
+
+/* Coloco el enlace arriba a la izquierda y lo dejo por encima del mapa para poder pulsarlo. */
+.volver {
+    place-self: start;
+    z-index: 1;
+}
+
+/* Sumo los 208 px del texto a los 56 px que ya ocupa la flecha. */
+.volver span {
+    width: 208px;
+}
+
+/* Uso padding para que el fondo negro llegue a los bordes y el texto conserve los márgenes laterales. */
+.ubicacion {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    padding: 48px var(--margen-lateral) 56px;
+}
+
+/* Hago que el título herede el blanco del bloque y dejo 48 px antes de la calle. */
+.ubicacion h1 {
+    color: inherit;
+    font-size: 3.125rem;
+    line-height: calc(45 / 50);
+    margin-bottom: 48px;
+}
+
+/* Separo la calle, la dirección y el párrafo con el mismo espacio. */
+.datos-galeria {
+    display: grid;
+    gap: 20px;
+}
+
+.datos-galeria h2 {
+    color: var(--color-terracota);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* Quito la cursiva que el navegador aplica por defecto a la dirección. */
+.datos-galeria address {
+    font-style: normal;
+}
+
+/* Conservo la distribución de la portada y cambio los colores del pie de ubicación. */
+.pie-ubicacion {
+    background-color: var(--color-terracota);
+    color: var(--color-negro);
+}
+
+/* Oscurezco los iconos blancos hasta el tono del logotipo (#151515, 21 de 255 por canal). */
+.pie-ubicacion .redes-sociales img {
+    filter: brightness(calc(21 / 255));
+}
+
+/* Cambio el contorno para que se distinga sobre el fondo terracota. */
+.pie-ubicacion .redes-sociales a:hover,
+.pie-ubicacion .redes-sociales a:focus-visible {
+    outline-color: var(--color-negro);
+}
+
 /* A partir de 768 px adapto la página a tablet y conservo las reglas de móvil que siguen sirviendo. */
 @media (min-width: 768px) {
     /* Actualizo las variables compartidas para cambiar el fondo, los márgenes y la separación de la cabecera. */
@@ -366,6 +449,16 @@ img {
     /* Aprovecho el espacio libre para llevar las redes al extremo derecho. */
     .redes-sociales {
         margin-inline-start: auto;
+    }
+
+    /* Aumento la altura de la fila del mapa a 600 px y mantengo el marcador centrado. */
+    .mapa {
+        grid-template-rows: 600px;
+    }
+
+    /* Alineo el botón con el margen izquierdo del contenido sin desplazar el mapa. */
+    .volver {
+        margin-inline-start: var(--margen-lateral);
     }
 }
 

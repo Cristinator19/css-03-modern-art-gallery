@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Location | Modern Art Gallery</title>
+    <!-- Cargo primero el reset para poder personalizar después los estilos en style.css. -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Reutilizo el botón de la portada y coloco la flecha a la izquierda para indicar el regreso. -->
+    <header class="mapa">
+        <a class="boton volver" href="index.html">
+            <img src="assets/icons/flecha-izquierda.svg" alt="" width="10" height="25">
+            <span>Back to Home</span>
+        </a>
+
+        <!-- Uso los mismos puntos de ruptura del CSS para elegir el encuadre del mapa. -->
+        <picture>
+            <source media="(min-width: 1200px)" srcset="assets/images/mapa-escritorio.webp" width="2880" height="1200">
+            <source media="(min-width: 768px)" srcset="assets/images/mapa-tablet.webp" width="1536" height="1200">
+            <img src="assets/images/mapa-movil.webp" alt="Map of Newport showing the gallery near Edward King House"
+                 width="750" height="1100">
+        </picture>
+
+        <!-- Mantengo el marcador separado para poder centrarlo sobre los tres mapas. -->
+        <img class="marcador" src="assets/icons/marcador.svg" alt="" width="66" height="88">
+    </header>
+
+    <main class="ubicacion">
+        <h1>Our Location</h1>
+
+        <!-- Agrupo la dirección y el horario para colocarlos junto al título en tablet y escritorio. -->
+        <section class="datos-galeria">
+            <h2>99 King Street</h2>
+            <address>
+                Newport<br>
+                RI 02840<br>
+                United States of America
+            </address>
+            <p>Our newly opened gallery is located near the Edward King House on 99 King Street, the Modern Art Gallery is free to all visitors and open seven days a week from 8am to 9pm.</p>
+        </section>
+    </main>
+
+    <!-- Reutilizo el pie de la portada y añado una clase para adaptar sus colores en esta página. -->
+    <footer class="pie pie-ubicacion">
+        <img class="logotipo" src="assets/icons/logo-oscuro.svg"
+             alt="Modern Art Gallery" width="160" height="58">
+
+        <p>The Modern Art Gallery is free to all visitors and open seven days a week from 8am to 9pm. Find us at 99 King Street, Newport, USA.</p>
+
+        <!-- Enlazo a la página de inicio de cada red porque el diseño no incluye perfiles de la galería. -->
+        <ul class="redes-sociales">
+            <li>
+                <a href="https://www.facebook.com/">
+                    <img src="assets/icons/facebook.svg" alt="Facebook" width="20" height="20">
+                </a>
+            </li>
+            <li>
+                <a href="https://www.instagram.com/">
+                    <img src="assets/icons/instagram.svg" alt="Instagram" width="20" height="20">
+                </a>
+            </li>
+            <li>
+                <a href="https://twitter.com/">
+                    <img src="assets/icons/twitter.svg" alt="Twitter" width="20" height="16">
+                </a>
+            </li>
+        </ul>
+    </footer>
+</body>
+</html>
