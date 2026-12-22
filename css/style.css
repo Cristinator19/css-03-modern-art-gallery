@@ -460,9 +460,24 @@ img {
     .volver {
         margin-inline-start: var(--margen-lateral);
     }
+
+    /* A 768 px dejo 39 px a cada lado. Reparto los 690 px restantes para que la dirección empiece en el píxel 330. */
+    .ubicacion {
+        display: grid;
+        grid-template-columns: 291fr 399fr;
+        padding-block: 88px 80px;
+    }
+
+    /* Mantengo el título en dos líneas y quito el margen que lo separaba de la calle en móvil. */
+    .ubicacion h1 {
+        max-width: 223px;
+        margin-bottom: 0;
+        font-size: 3.4375rem;
+        line-height: calc(50 / 55);
+    }
 }
 
-/* A partir de 1200 px adapto la portada a escritorio. */
+/* A partir de 1200 px adapto las dos páginas a escritorio. */
 @media (min-width: 1200px) {
     :root {
         /* Reparto el espacio sobrante entre ambos lados para centrar los 1110 px de contenido. */
@@ -567,5 +582,39 @@ img {
         max-width: 430px;
         font-size: 1.125rem;
         line-height: calc(28 / 18);
+    }
+
+    /* En la página 2 del PDF el botón empieza en 156 px y el contenido en 165 px. Mantengo esos 9 px de diferencia. */
+    .volver {
+        margin-inline-start: calc(var(--margen-lateral) - 9px);
+    }
+
+    /* Reparto los 1110 px de contenido para que la calle empiece a 570 px del inicio del título. */
+    .ubicacion {
+        grid-template-columns: 570px 540px;
+        padding-block: 104px 128px;
+    }
+
+    /* Ajusto el ancho a la palabra más larga para mantener «Our» y «Location» en dos líneas. */
+    .ubicacion h1 {
+        max-width: min-content;
+        font-size: 4.375rem;
+        line-height: 1;
+    }
+
+    /* Aplico el mismo tamaño de letra a la dirección y al párrafo. */
+    .datos-galeria {
+        font-size: 1.375rem;
+        line-height: calc(32 / 22);
+        gap: 24px;
+    }
+
+    .datos-galeria h2 {
+        font-size: 2.25rem;
+    }
+
+    /* Sumo 8 px a los 24 px del grid para dejar 32 px entre la dirección y el párrafo. */
+    .datos-galeria p {
+        margin-top: 8px;
     }
 }
